@@ -109,6 +109,9 @@ test("sitemap lists every indexable page and robots.txt points to it", () => {
   assert.deepEqual(locs, expected);
   assert.match(readFileSync(join(DIST, "robots.txt"), "utf8"), /Sitemap: https:\/\/grindersswitch\.rodeo\/sitemap\.xml/);
   assert.ok(!existsSync(join(DIST, "CNAME")), "no GitHub Pages CNAME file: the site is on Cloudflare");
+  assert.ok(!existsSync(join(DIST, "flyers")), "no Flyers page: the flyer is on the front page");
+  assert.match(readFileSync(join(DIST, "_redirects"), "utf8"), /^\/flyers\/ \/ 301$/m);
+  for (const { f, html } of pages) assert.ok(!html.includes("href=\"/flyers"), `${f} still links to /flyers/`);
 });
 
 test("page text has no em dashes and no leftover template tokens", () => {

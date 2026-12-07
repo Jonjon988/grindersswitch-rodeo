@@ -310,6 +310,8 @@ function build() {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
   );
   writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
+  // Cloudflare redirects: the old Flyers page was folded into the front page.
+  writeFileSync(join(DIST, "_redirects"), "/flyers/ / 301\n/flyers / 301\n");
   console.log(`Built ${pages.length} pages into dist/`);
 }
 
