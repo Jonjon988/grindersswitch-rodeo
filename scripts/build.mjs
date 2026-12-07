@@ -164,7 +164,7 @@ function orgLd() {
     "@id": abs("/#org"),
     name: site.name,
     url: site.url,
-    description: "Nonprofit rodeo in Hickman County, Tennessee, that raises money for an agricultural scholarship for local students.",
+    description: "Community rodeo in Hickman County, Tennessee, that raises money for an agricultural scholarship for local students.",
     slogan: site.tagline,
     email: "info@grindersswitch.rodeo",
     telephone: "+1-" + site.phone,
@@ -179,7 +179,7 @@ function eventLd() {
     "@type": "Event",
     "@id": abs(`/#event-${n.date}`),
     name: `Grinders Switch Rodeo ${n.label}`,
-    description: "Two nights of rodeo at Cross Roads Cowboy Church in Bon Aqua, Tennessee. A nonprofit rodeo that supports an agricultural scholarship for Hickman County students.",
+    description: "Two nights of rodeo at Cross Roads Cowboy Church in Bon Aqua, Tennessee. A community rodeo that supports an agricultural scholarship for Hickman County students.",
     startDate: n.start,
     ...(n.end ? { endDate: n.end } : {}),
     eventStatus: "https://schema.org/EventScheduled",
@@ -276,7 +276,7 @@ ${body}
         <li><a href="${site.facebook}" rel="noopener">Grinders Switch Rodeo on Facebook</a></li>
         <li><a href="/sponsors/">Thank you to our sponsors</a></li>
       </ul>
-      <p class="small">A nonprofit community rodeo in Hickman County, Tennessee.</p>
+      <p class="small">A community rodeo in Hickman County, Tennessee.</p>
     </div>
   </div>
   <p class="wrap copyright">&copy; ${site.year} Grinders Switch Rodeo. Arena photos by Creative Images by Jennifer.</p>

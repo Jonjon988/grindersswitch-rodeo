@@ -118,6 +118,8 @@ test("page text has no em dashes and no leftover template tokens", () => {
   for (const { f, html } of pages) {
     assert.ok(!/—|&mdash;/.test(html), `${f} has an em dash`);
     assert.ok(!/\{\{/.test(html), `${f} has an unfilled token`);
+    // The rodeo is not a legal nonprofit, so the site must not say it is one.
+    assert.ok(!/non-?profit|not-for-profit|charity|501\(c\)|tax[- ]deductible/i.test(html), `${f} calls the rodeo a nonprofit or charity`);
   }
 });
 
