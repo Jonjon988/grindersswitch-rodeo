@@ -34,43 +34,11 @@ function fill(html) {
     .replace(/\{\{sponsorList\}\}/g, () => sponsorList())
     .replace(/\{\{sponsors2026\}\}/g, () => sponsorWall(sponsors2026))
     .replace(/\{\{sponsorCount2026\}\}/g, String(sponsors2026.length))
-    .replace(/\{\{storeProducts\}\}/g, () => storeProducts())
     .replace(/\{\{contactList\}\}/g, `<ul class="contact-list">\n        ${contactList}\n      </ul>`)
     .replace(/\{\{phone\}\}/g, `<a href="tel:+1${site.phone.replace(/\D/g, "")}">${site.phone}</a>`)
     .replace(/\{\{facebook\}\}/g, site.facebook)
     .replace(/\{\{tagline\}\}/g, site.tagline)
     .replace(/\{\{sponsorPdf\}\}/g, site.sponsorPdf);
-}
-
-// Rodeo store products from the Printify Pop-Up Store. Each card links to that product's checkout page.
-// With no products yet it shows a "Coming soon" note.
-function storeProducts() {
-  if (!store.products.length) {
-    return `<div class="wrap narrow center">
-    <h2>Coming soon</h2>
-    <p>Rodeo shirts, hoodies and hats are on the way. To ask about an order, email <a href="mailto:info@grindersswitch.rodeo">info@grindersswitch.rodeo</a>.</p>
-  </div>`;
-  }
-  for (const p of store.products) {
-    if (!/^https:\/\//.test(p.url || "")) throw new Error(`store product ${p.name} needs an https url`);
-    if (typeof p.price !== "number") throw new Error(`store product ${p.name} needs a price`);
-  }
-  const cards = store.products
-    .map((p) => `      <li class="product">
-        <a class="product-img" href="${esc(p.url)}" rel="noopener">{{img ${p.image}|480,960|${p.alt || p.name}|(min-width: 980px) 340px, (min-width: 640px) 45vw, 100vw}}</a>
-        <h3>${esc(p.name)}</h3>
-        <p class="price">$${p.price.toFixed(2)}</p>${p.colors ? `\n        <p class="small">${esc(p.colors)}</p>` : ""}
-        <a class="btn" href="${esc(p.url)}" rel="noopener">Buy now</a>
-      </li>`)
-    .join("\n");
-  const all = store.url ? `\n    <p class="center"><a class="btn btn-outline" href="${esc(store.url)}" rel="noopener">See the whole store</a></p>` : "";
-  return `<div class="wrap">
-    <h2 class="center">Rodeo gear</h2>
-    <ul class="products">
-${cards}
-    </ul>${all}
-    <p class="center small">Made to order and shipped to you by our print partner, Printify. Checkout happens on Printify's secure store.</p>
-  </div>`;
 }
 
 // Sponsor names grouped by package level. Until a sponsor is confirmed this shows a short note instead.
@@ -210,9 +178,13 @@ function layout(page, pages) {
   const url = abs(page.path);
   const graph = [orgLd(), ...(page.events ? eventLd() : []), breadcrumbLd(page)].filter(Boolean);
   const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
-  const nav = pages
-    .filter((p) => p.nav)
-    .map((p) => `<a href="${p.path}"${p.path === page.path ? ' aria-current="page"' : ""}>${esc(p.nav)}</a>`)
+  // Menu: the site's pages plus the Store link, which goes to the Printify store on store.grindersswitch.rodeo.
+  const nav = [
+    ...pages.filter((p) => p.nav).map((p) => ({ order: p.order, html: `<a href="${p.path}"${p.path === page.path ? ' aria-current="page"' : ""}>${esc(p.nav)}</a>` })),
+    { order: store.order, html: `<a href="${esc(store.url)}">${esc(store.nav)}</a>` },
+  ]
+    .sort((a, b) => a.order - b.order)
+    .map((n) => n.html)
     .join("");
   const body = images(gallery(fill(page.body)));
   return `<!doctype html>
@@ -310,8 +282,9 @@ function build() {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
   );
   writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
-  // Cloudflare redirects: the old Flyers page was folded into the front page.
-  writeFileSync(join(DIST, "_redirects"), "/flyers/ / 301\n/flyers / 301\n");
+  // Cloudflare redirects: the old Flyers page was folded into the front page, and the old Store page
+  // forwards to the Printify store on store.grindersswitch.rodeo.
+  writeFileSync(join(DIST, "_redirects"), `/flyers/ / 301\n/flyers / 301\n/store/ ${store.url} 301\n/store ${store.url} 301\n`);
   console.log(`Built ${pages.length} pages into dist/`);
 }
 

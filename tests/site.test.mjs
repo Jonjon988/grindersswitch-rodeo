@@ -114,6 +114,18 @@ test("sitemap lists every indexable page and robots.txt points to it", () => {
   for (const { f, html } of pages) assert.ok(!html.includes("href=\"/flyers"), `${f} still links to /flyers/`);
 });
 
+test("the Store menu link goes to the Printify store on our own domain, and the old /store/ page forwards there", () => {
+  const storeUrl = "https://store.grindersswitch.rodeo/";
+  for (const { f, html } of pages) {
+    const nav = one(html, /<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/);
+    assert.match(nav, /<a href="\/gallery\/"[^>]*>Gallery<\/a><a href="https:\/\/store\.grindersswitch\.rodeo\/">Store<\/a><a href="\/about\/"/, `${f} menu`);
+  }
+  assert.ok(!existsSync(join(DIST, "store")), "no Store page: the menu goes straight to the store");
+  const redirects = readFileSync(join(DIST, "_redirects"), "utf8");
+  assert.match(redirects, new RegExp(`^/store/ ${storeUrl} 301$`, "m"));
+  assert.match(redirects, new RegExp(`^/store ${storeUrl} 301$`, "m"));
+});
+
 test("page text has no em dashes and no leftover template tokens", () => {
   for (const { f, html } of pages) {
     assert.ok(!/—|&mdash;/.test(html), `${f} has an em dash`);

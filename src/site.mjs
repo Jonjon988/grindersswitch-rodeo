@@ -7,7 +7,7 @@ export const site = {
   facebook: "https://www.facebook.com/profile.php?id=61583968534432",
   sponsorPdf: "/files/grinders-switch-rodeo-sponsorship-2027.pdf",
   year: 2026,
-  cssVersion: "25",
+  cssVersion: "26",
   // Fixed photo behind every page: Jennifer's black and white bronc shot, the same one the old GoDaddy site used.
   background: "bronc-bw",
   venue: {
@@ -91,9 +91,7 @@ export const sponsorLevels = [
   { key: "driveway", label: "Driveway Signs" },
 ];
 
-// Rodeo store: a Printify Pop-Up Store. Printify hosts the cart and checkout, and prints and ships each order.
-// url: the Pop-Up Store address once it is set up, for example "https://grinders-switch-rodeo.printify.me".
-// Each product: { name, price (retail dollars, a number), url (its page on the Pop-Up Store),
-//   image (photo slug made by scripts/photos.py from the Printify mockup), alt, colors (short text, optional) }.
-// While products is empty, /store/ says "Coming soon".
-export const store = { url: "", products: [] };
+// Rodeo store: a Printify Pop-Up Store at store.grindersswitch.rodeo (a DNS-only CNAME in Cloudflare that points to Printify).
+// Printify hosts the cart and checkout, and prints and ships each order.
+// The "Store" menu link goes straight there (order places it in the menu), and the old /store/ address forwards to it.
+export const store = { url: "https://store.grindersswitch.rodeo/", nav: "Store", order: 4.7 };

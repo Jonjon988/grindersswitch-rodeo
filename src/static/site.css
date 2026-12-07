@@ -161,17 +161,6 @@ img[src*="rodeo-queens"], img[src*="cowgirl-lights"], img[src*="elf-rider"] { ob
 .photo-window { min-height: 55vh; display: flex; align-items: center; text-align: center; }
 .window-quote { font-family: var(--head); font-size: clamp(1.7rem, 4.5vw, 3rem); line-height: 1.2; max-width: 22ch; margin: 0 auto; }
 
-/* Store */
-.store-note { border: 2px solid var(--line); border-radius: 10px; padding: 1.4rem; }
-.products { list-style: none; padding: 0; margin: 1.8rem 0; display: grid; gap: 1.6rem 1.2rem; }
-@media (min-width: 640px) { .products { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 980px) { .products { grid-template-columns: repeat(3, 1fr); } }
-.product { text-align: center; }
-.product-img img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
-.product h3 { margin: .9rem 0 .2rem; }
-.product .price { font: 700 1.3rem/1 var(--head); margin-bottom: .5rem; }
-.product .btn { margin-top: .4rem; }
-
 /* Sponsor thank-you list */
 .sponsor-grid { display: grid; gap: 1.5rem 2.5rem; margin-top: 1.5rem; }
 @media (min-width: 760px) { .sponsor-grid { grid-template-columns: repeat(2, 1fr); } }
