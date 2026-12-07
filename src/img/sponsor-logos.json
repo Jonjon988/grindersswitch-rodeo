@@ -1,0 +1,87 @@
+{
+  "advocate": {
+    "w": 289,
+    "h": 200
+  },
+  "boonetop": {
+    "w": 560,
+    "h": 186
+  },
+  "brothers": {
+    "w": 182,
+    "h": 200
+  },
+  "burke": {
+    "w": 200,
+    "h": 200
+  },
+  "bylers-construction": {
+    "w": 560,
+    "h": 137
+  },
+  "bylers-supply": {
+    "w": 251,
+    "h": 200
+  },
+  "centerville-custom": {
+    "w": 194,
+    "h": 123
+  },
+  "crossroads": {
+    "w": 160,
+    "h": 160,
+    "dark": true
+  },
+  "dce": {
+    "w": 560,
+    "h": 198
+  },
+  "farm-bureau": {
+    "w": 308,
+    "h": 200
+  },
+  "farmers-friend": {
+    "w": 560,
+    "h": 193
+  },
+  "fcma": {
+    "w": 560,
+    "h": 128
+  },
+  "fussells": {
+    "w": 381,
+    "h": 200
+  },
+  "mcewen": {
+    "w": 446,
+    "h": 200
+  },
+  "pears": {
+    "w": 200,
+    "h": 199
+  },
+  "piney": {
+    "w": 140,
+    "h": 126
+  },
+  "prince": {
+    "w": 200,
+    "h": 137
+  },
+  "print-lab": {
+    "w": 138,
+    "h": 167
+  },
+  "reiselman": {
+    "w": 186,
+    "h": 94
+  },
+  "superior": {
+    "w": 560,
+    "h": 132
+  },
+  "woodmen": {
+    "w": 560,
+    "h": 134
+  }
+}
