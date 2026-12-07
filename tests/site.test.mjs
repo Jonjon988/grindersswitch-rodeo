@@ -108,7 +108,7 @@ test("sitemap lists every indexable page and robots.txt points to it", () => {
   const expected = pages.filter((p) => p.f !== "/404.html").map((p) => "https://grindersswitch.rodeo" + p.f.replace(/index\.html$/, "")).sort();
   assert.deepEqual(locs, expected);
   assert.match(readFileSync(join(DIST, "robots.txt"), "utf8"), /Sitemap: https:\/\/grindersswitch\.rodeo\/sitemap\.xml/);
-  assert.equal(readFileSync(join(DIST, "CNAME"), "utf8").trim(), "grindersswitch.rodeo");
+  assert.ok(!existsSync(join(DIST, "CNAME")), "no GitHub Pages CNAME file: the site is on Cloudflare");
 });
 
 test("page text has no em dashes and no leftover template tokens", () => {

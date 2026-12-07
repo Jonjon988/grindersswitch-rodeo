@@ -310,8 +310,6 @@ function build() {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
   );
   writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
-  writeFileSync(join(DIST, "CNAME"), "grindersswitch.rodeo\n");
-  writeFileSync(join(DIST, ".nojekyll"), "");
   console.log(`Built ${pages.length} pages into dist/`);
 }
 

@@ -1,6 +1,6 @@
 # grindersswitch.rodeo
 
-Static website for the Grinders Switch Rodeo. Plain HTML and CSS, no JavaScript and no outside requests. It's meant to be hosted free on GitHub Pages, with DNS staying at GoDaddy. The Zoho mail records are never touched.
+Static website for the Grinders Switch Rodeo. Plain HTML and CSS, no JavaScript and no outside requests. Hosted free on Cloudflare (Worker static files), with DNS on Cloudflare. The Zoho mail records are never touched.
 
 ## Build, test, preview
 
@@ -24,8 +24,10 @@ node scripts/serve.mjs 3210        # local test copy at http://localhost:3210
 - `scripts/icons.py` makes the header logo and icons from the same logo file. Run order: flyer_logo, icons, photos.
 - `scripts/sponsor_logos.py` makes the sponsor banner logos (`src/img/sponsor-logo-<key>.webp` and `sponsor-logos.json`) from the files hand-picked into `Desktop\GSR\Sponsor logos\use`, named by each sponsor's `logo` key in `src/site.mjs`. Downloaded originals stay in `Sponsor logos\originals`. Only use a real logo: when a sponsor's only picture is a photo of food, a building or people, leave it out and the banner shows the name instead.
 
-## Deploying (only after the owner approves)
+## Hosting and deploying (only after the owner approves a change)
 
-1. Create the public repo, push, and publish `dist/` with GitHub Pages using the custom domain `grindersswitch.rodeo`.
-2. At GoDaddy DNS, change only the website records. Point `@` A records to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, and make `www` a CNAME to `<user>.github.io`. Leave MX, SPF, DKIM and every other TXT record alone.
-3. Turn on Enforce HTTPS in Pages once the certificate is issued.
+- The site is a Cloudflare Worker named `grindersswitch-rodeo` (static files only, see `wrangler.jsonc`) in the owner's Cloudflare account. DNS for grindersswitch.rodeo is on Cloudflare too; the domain is still registered at GoDaddy.
+- Deploy: `node scripts/build.mjs`, `node --test tests/site.test.mjs`, then `npx wrangler deploy`.
+- www redirects to the bare domain with a Cloudflare Redirect Rule; Always Use HTTPS is on.
+- Mail is Zoho. The MX, SPF (including the two `dc-8e814c8572._spfm` helper records), DKIM (`zmail._domainkey`) and DMARC records were copied from GoDaddy unchanged. Never change them.
+- GitHub (Jonjon988/grindersswitch-rodeo) holds the source; its workflow only builds and runs the tests.
